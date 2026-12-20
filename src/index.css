@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@theme { --color-hust:#b4122b; --color-hust-dark:#8f0e22; --font-sans:"Be Vietnam Pro",system-ui,sans-serif; }
+body{background:#f3f4f6;color:#1f2430}
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
