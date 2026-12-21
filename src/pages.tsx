@@ -42,13 +42,14 @@ export function Rooms({ s }: any) {
 export function Requests({ s, set }: any) {
   const decide = (id: number, ok: boolean) => set((d: any) => {
     const q = d.requests.find((r: any) => r.id === id)
+    if (ok && q.type === 'return') { d.students.find((x: any) => x.mssv === q.mssv).room = ''; q.status = 'approved'; return }
     const full = d.students.filter((x: any) => x.room === q.room).length >= d.rooms.find((r: any) => r.id === q.room).cap
     if (ok && full) { alert('Phòng đã đủ chỗ, không thể duyệt.'); return }
     q.status = ok ? 'approved' : 'rejected'
     if (ok) d.students.find((x: any) => x.mssv === q.mssv).room = q.room
   })
   return <Card title="Đơn đăng ký phòng"><Table head={['Sinh viên', 'Phòng', 'Trạng thái', '']} rows={s.requests.map((q: any) => [
-    nameOf(s, q.mssv), q.room, <Badge tone={q.status === 'approved' ? 'green' : q.status === 'rejected' ? 'red' : 'amber'}>{q.status === 'approved' ? 'Đã duyệt' : q.status === 'rejected' ? 'Từ chối' : 'Chờ duyệt'}</Badge>,
+    nameOf(s, q.mssv), (q.type === 'renew' ? 'Gia hạn · ' : q.type === 'return' ? 'Trả phòng · ' : '') + q.room, <Badge tone={q.status === 'approved' ? 'green' : q.status === 'rejected' ? 'red' : 'amber'}>{q.status === 'approved' ? 'Đã duyệt' : q.status === 'rejected' ? 'Từ chối' : 'Chờ duyệt'}</Badge>,
     q.status === 'pending' && <span className="flex gap-2"><Btn onClick={() => decide(q.id, true)}>Duyệt</Btn><Btn kind="danger" onClick={() => decide(q.id, false)}>Từ chối</Btn></span>])} /></Card>
 }
 
